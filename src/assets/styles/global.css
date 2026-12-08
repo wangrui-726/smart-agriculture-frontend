@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100%;
+}
+
+/* Vant 主题：H5 与移动端沿用同一套绿主蓝辅色板 */
+:root {
+  --van-primary-color: var(--brand-primary);
+  --van-success-color: var(--brand-primary);
+  --van-button-primary-background: var(--brand-primary);
+  --van-button-primary-border-color: var(--brand-primary);
+  --van-switch-on-background: var(--brand-primary);
+  --van-tabs-bottom-bar-color: var(--brand-primary);
+  --van-nav-bar-icon-color: var(--brand-primary);
+  --van-nav-bar-text-color: var(--brand-primary);
+  --van-radio-checked-icon-color: var(--brand-primary);
+  --van-checkbox-checked-icon-color: var(--brand-primary);
+}
+
+/* H5：根字号随视口宽度等比缩放，保证 rem 在 320–480px 区间不失真 */
+@media (max-width: 480px) {
+  html {
+    font-size: calc(100vw / 375 * 14);
+  }
+}
+
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d5e6;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 路由过渡 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* 通用卡片 */
+.app-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.mt16 {
+  margin-top: 16px;
+}
+
+.mt24 {
+  margin-top: 24px;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* NProgress 主题色 */
+#nprogress .bar {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent)) !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--brand-primary), 0 0 5px var(--brand-green) !important;
+}
+
+/* 移动端统一禁止横向滚动（后续批次移动页面复用） */
+.mobile-root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}

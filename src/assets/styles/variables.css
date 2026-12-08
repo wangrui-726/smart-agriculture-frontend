@@ -1,0 +1,39 @@
+:root {
+  /* 主色：生态绿；辅助色：科技蓝（仅用于图表、地图和数据强调） */
+  --brand-primary: #16a75c;
+  --brand-primary-light: #34c77b;
+  --brand-primary-dark: #0f8a4c;
+  --brand-accent: #1f6feb;
+  --brand-accent-light: #4a90ff;
+  --brand-accent-dark: #1558c0;
+  --brand-green: #16a75c;
+  --brand-green-light: #34c77b;
+  --brand-cyan: #17b8c9;
+  --brand-warning: #f59e0b;
+  --brand-danger: #e5484d;
+
+  --text-primary: #16233a;
+  --text-regular: #3d4d66;
+  --text-secondary: #5a6b85;
+  --text-muted: #8a99ad;
+
+  --bg-page: #f4f8f5;
+  --bg-card: #ffffff;
+  --bg-soft: #f6faf7;
+  --border-color: #e3ece6;
+  --border-light: #edf4ef;
+
+  --shadow-card: 0 4px 16px rgba(15, 138, 76, 0.08);
+  --shadow-hover: 0 8px 24px rgba(15, 138, 76, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --aside-width: 270px;
+  --aside-collapsed-width: 72px;
+  --navbar-height: 80px;
+
+  --map-bg: #0b1c33;
+  --screen-bg: #061224;
+}

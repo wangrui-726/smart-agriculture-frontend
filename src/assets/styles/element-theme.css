@@ -1,0 +1,283 @@
+:root {
+  --el-color-primary: #16a75c;
+  --el-color-primary-light-3: #4cbd80;
+  --el-color-primary-light-5: #7fd0a3;
+  --el-color-primary-light-7: #b2e3c7;
+  --el-color-primary-light-8: #ccecd9;
+  --el-color-primary-light-9: #e8f6ee;
+  --el-color-primary-dark-2: #0f8a4c;
+  --el-color-success: #16a75c;
+  --el-color-warning: #f59e0b;
+  --el-color-danger: #e5484d;
+  --el-color-info: #6b7c93;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  /* 字号体系：在 Element Plus 默认（14px）基础上整体放大约 3px */
+  --el-font-size-extra-large: 25px;
+  --el-font-size-large: 21px;
+  --el-font-size-medium: 20px;
+  --el-font-size-base: 18px;
+  --el-font-size-small: 16px;
+  --el-font-size-extra-small: 15px;
+  /* 全站字号层级：与「基本资料」「修改密码」保持一致 */
+  --font-page-title: 33px;
+  --font-card-title: 20px;
+  --font-form-label: 20px;
+  /* 控件高度随字号同步放大，避免 18px 文字挤在 32px 控件内 */
+  --el-component-size: 38px;
+  --el-component-size-large: 46px;
+  --el-component-size-small: 32px;
+  --el-text-color-primary: #16233a;
+  --el-text-color-regular: #3d4d66;
+  --el-border-color: #e3ece6;
+  --el-border-color-light: #edf4ef;
+}
+
+.el-button {
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+
+/* 主操作按钮统一为项目主色：蓝绿渐变（与顶栏、移动端保持同一套视觉语言） */
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled),
+.el-button--success:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled) {
+  background-image: linear-gradient(135deg, #16a75c 0%, #1699b8 58%, #2f7fe0 100%);
+  border-color: transparent;
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):hover,
+.el-button--success:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):hover {
+  background-image: linear-gradient(135deg, #19b967 0%, #1aa8c9 58%, #3d8bea 100%);
+  border-color: transparent;
+}
+
+.el-button--primary:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):active,
+.el-button--success:not(.is-plain):not(.is-link):not(.is-text):not(.is-disabled):active {
+  background-image: linear-gradient(135deg, #12924f 0%, #1287a3 58%, #2a6fc8 100%);
+  border-color: transparent;
+}
+
+.el-card {
+  border-radius: var(--radius-md);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.el-card__header {
+  padding: 16px 20px;
+  border-bottom-color: var(--border-light);
+  font-weight: 600;
+}
+
+.el-card__body {
+  padding: 20px;
+}
+
+/* 列表页统一：筛选卡与表格卡间距一致 */
+.search-card {
+  margin-bottom: 16px;
+}
+
+/* 分页统一右对齐、与表格留出呼吸空间 */
+.pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+}
+
+.el-dialog {
+  border-radius: var(--radius-lg);
+}
+
+.el-dialog__header {
+  margin-right: 0;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.el-dialog__body {
+  padding: 20px 24px;
+}
+
+.el-dialog__footer {
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.el-table {
+  --el-table-header-bg-color: var(--bg-soft);
+  --el-table-header-text-color: #2c3e5c;
+  --el-table-border-color: var(--border-light);
+  --el-table-row-hover-bg-color: #f2faf5;
+}
+
+/* 数据列表：绿白隔行渐变条纹，替换默认灰白条纹（仅作用于开启 stripe 的列表表格） */
+.el-table--striped .el-table__body tr.el-table__row--striped {
+  background-image: linear-gradient(90deg, rgba(22, 167, 92, 0.12) 0%, rgba(22, 167, 92, 0.04) 55%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* 单元格让出底色，使整行渐变连续，不出现逐列断层 */
+.el-table--striped .el-table__body tr > td.el-table__cell,
+.el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
+  background: transparent;
+}
+
+/* 保留行悬停反馈：整行呈现稍深的绿色渐变 */
+.el-table--striped .el-table__body tr.hover-row {
+  background-image: linear-gradient(90deg, rgba(22, 167, 92, 0.2) 0%, rgba(22, 167, 92, 0.09) 60%, rgba(22, 167, 92, 0.02) 100%);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  background: #f7faf8;
+  color: #2c3e5c;
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius-sm);
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.el-tabs__item {
+  font-weight: 500;
+}
+
+.el-link.el-link--primary,
+.el-button.is-link {
+  color: var(--brand-primary);
+}
+
+/* ===== 组件字号强制覆盖 =====
+   Element Plus 发布版 CSS 中组件字号是编译期写死的 px，
+   仅改 :root 变量不会生效，必须直接覆盖组件选择器 */
+.el-button,
+.el-input__inner,
+.el-select__inner,
+.el-select__placeholder,
+.el-textarea__inner,
+.el-radio__label,
+.el-checkbox__label,
+.el-form-item__label,
+.el-cascader,
+.el-date-editor,
+.el-date-table,
+.el-transfer-panel__body {
+  font-size: 18px;
+}
+
+/* 表单标签不换行，避免“租户名称”被拆成两行 */
+.el-form-item__label {
+  white-space: nowrap;
+  font-size: var(--font-form-label);
+}
+
+.el-form-item__label-wrap {
+  white-space: nowrap;
+}
+
+.el-form-item {
+  margin-bottom: 20px;
+}
+
+.el-table {
+  font-size: 18px;
+}
+
+.el-table th.el-table__cell {
+  font-size: 18px;
+  height: 48px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* 列表行高统一：所有数据行固定 52px，内容垂直居中，避免忽高忽低 */
+.el-table td.el-table__cell {
+  height: 52px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.el-table .cell {
+  line-height: 1.55;
+  word-break: normal;
+}
+
+/* 日期时间、编号等短字段禁止折行 */
+.cell-nowrap .cell {
+  white-space: nowrap;
+}
+
+.el-pagination {
+  font-size: 17px;
+}
+
+.el-dialog__title {
+  font-size: 22px;
+}
+
+.el-dialog__body {
+  font-size: 18px;
+}
+
+.el-message-box__title {
+  font-size: 21px;
+}
+
+.el-message-box__content,
+.el-message-box__message {
+  font-size: 18px;
+}
+
+.el-message {
+  font-size: 18px;
+}
+
+.el-notification__title {
+  font-size: 20px;
+}
+
+.el-notification__content {
+  font-size: 18px;
+}
+
+.el-card__header {
+  font-size: 20px;
+}
+
+.el-tabs__item {
+  font-size: 19px;
+}
+
+.el-tag {
+  font-size: 16px;
+  height: 26px;
+  padding: 0 10px;
+}
+
+.el-descriptions__label,
+.el-descriptions__content {
+  font-size: 18px;
+}
+
+.el-select-dropdown__item,
+.el-dropdown-menu__item,
+.el-cascader-node,
+.el-tree-node__label,
+.el-breadcrumb__inner {
+  font-size: 18px;
+}
+
+.el-form-item__error {
+  font-size: 15px;
+}
+
+.el-empty__description p {
+  font-size: 18px;
+}
+
